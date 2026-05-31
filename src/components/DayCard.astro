@@ -1,0 +1,112 @@
+---
+import Icon from './Icon.astro';
+import MapLink from './MapLink.astro';
+import EventRow from './EventRow.astro';
+import Optional from './Optional.astro';
+import {
+  accentFor,
+  photoFor,
+  photoPlace,
+  dayMeta,
+  CITY_COORDS,
+  type Day,
+} from '../data/trip';
+
+interface Props {
+  day: Day;
+  focus: boolean;
+  isToday: boolean;
+}
+
+const { day, focus, isToday } = Astro.props;
+const places = day.places;
+const isTravel = places.length > 1;
+const meta = dayMeta(day.n);
+const photo = photoFor(day);
+const alt = photoPlace(day);
+const coords = CITY_COORDS[photoPlace(day)];
+---
+<article
+  class:list={['daycard', { 'is-today': focus }]}
+  id={focus ? 'focus-day' : undefined}
+  data-day={day.n}
+  data-date={meta.iso}
+>
+  <div class="hero">
+    <img src={photo} alt={alt} loading={focus ? 'eager' : 'lazy'} decoding="async" />
+    <div class="hero__duo"></div>
+    <div class="hero__grad"></div>
+    <div class="hero__top">
+      {
+        isTravel ? (
+          <span class="badge-travel"><Icon name="bus" size={12} color="var(--gu-color-blue)" /> Travel day</span>
+        ) : (
+          <span></span>
+        )
+      }
+      <span
+        class="wpill"
+        data-weather
+        data-lat={coords?.lat}
+        data-lon={coords?.lon}
+        data-date={meta.iso}
+      >
+        <Icon name={day.weather.icon} size={15} color="var(--gu-color-sunflower)" class="wpill__icon" />
+        <span class="wpill__t">{day.weather.t}</span>
+      </span>
+    </div>
+    <div class="hero__bottom">
+      <div class="eyebrow">
+        <span class="eyebrow__label">{isToday ? 'Today' : `Day ${day.n}`}</span> · {meta.weekday}
+        {meta.date}
+      </div>
+      <div class="hero__city">
+        {
+          places.map((p, i) => (
+            <>
+              {i > 0 && <Icon name="arrow-right" size={20} color="var(--gu-color-wheat)" />}
+              <span>{p}</span>
+            </>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="accentbar" style={`background:${accentFor(day.n)}`}></div>
+
+  <div class="body">
+    <div class="maplinks">
+      {places.map((p) => <MapLink query={`${p}, Italy`} label={`${p} on map`} />)}
+    </div>
+
+    <p class="blurb">{day.blurb}</p>
+
+    <div class="events">
+      {day.events.map((e) => <EventRow event={e} />)}
+    </div>
+
+    {
+      day.meals.length > 0 && (
+        <div class="meals">
+          {day.meals.map((m) => (
+            <span class="meal">
+              <Icon name="fork" size={13} color="var(--gu-color-blue)" /> {m}
+            </span>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      day.optionals.length > 0 && (
+        <div class="opts">
+          <div class="eyebrow opts__label">Optional experiences</div>
+          {day.optionals.map((o, i) => (
+            <Optional opt={o} id={`${day.n}-${i}`} />
+          ))}
+        </div>
+      )
+    }
+  </div>
+</article>

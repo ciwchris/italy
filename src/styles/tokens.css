@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Gonzaga University Design System — Core Tokens (subset used by this app)
+   Adapted from the design bundle's gu-tokens.css. Brand faces (Proxima Nova,
+   Adelle) load via Adobe Typekit; Figtree + Roboto Serif are the open-font
+   fallbacks, loaded from the page <head>.
+   ========================================================================== */
+
+:root {
+  /* PRIMARY */
+  --gu-color-blue: #06274f;
+  --gu-color-blue-tint-30: #b4beca;
+  --gu-color-blue-tint-50: #8293a7;
+  --gu-color-blue-tint-70: #506783;
+
+  --gu-color-river-blue: #5e8ab4;
+  --gu-color-river-blue-tint-30: #cedbe8;
+
+  --gu-color-basalt: #434854;
+  --gu-color-basalt-tint-30: #c6c8cb;
+  --gu-color-basalt-tint-50: #a1a3a9;
+  --gu-color-basalt-tint-70: #7b7e87;
+
+  /* SECONDARY */
+  --gu-color-wheat: #decb99;
+  --gu-color-wheat-tint-30: #f5efe0;
+  --gu-color-pine: #928a41;
+  --gu-color-sunflower: #f1a12c;
+  --gu-color-sunflower-tint-30: #fae2bf;
+  --gu-color-trout: #5e788d;
+  --gu-color-salmon: #cb4147;
+  --gu-color-lilac: #90779a;
+
+  /* NEUTRAL / SURFACE */
+  --gu-color-white: #ffffff;
+  --gu-color-light-gray: #f3f3f3;
+  --gu-color-warm-beige: #e4e1dc;
+
+  /* SEMANTIC */
+  --gu-color-link: var(--gu-color-river-blue);
+
+  /* TYPOGRAPHY */
+  --gu-font-sans: "proxima-nova", "Figtree", Arial, Helvetica, sans-serif;
+  --gu-font-serif: "adelle", "Roboto Serif", "Figtree", Georgia, serif;
+
+  /* COMPONENTS */
+  --gu-border-radius: 5px;
+  --gu-btn-border-radius: 5px;
+
+  --gu-shadow-sm: 0 1px 2px rgba(6, 39, 79, 0.08);
+  --gu-shadow-md: 0 2px 8px rgba(6, 39, 79, 0.1);
+  --gu-shadow-lg: 0 8px 24px rgba(6, 39, 79, 0.12);
+
+  /* App accent (was a design-tool tweak; fixed to the brand sunflower). */
+  --it-accent: var(--gu-color-sunflower);
+}

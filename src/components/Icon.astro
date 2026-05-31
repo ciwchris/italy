@@ -1,0 +1,31 @@
+---
+import { resolveIcon } from '../data/icons';
+
+interface Props {
+  name: string;
+  size?: number;
+  color?: string;
+  fill?: boolean;
+  class?: string;
+  'aria-hidden'?: boolean;
+}
+
+const { name, size = 16, color, fill = false, class: className, ...rest } = Astro.props;
+const inner = resolveIcon(name);
+const style = [color ? `color:${color}` : '', `width:${size}px`, `height:${size}px`]
+  .filter(Boolean)
+  .join(';');
+---
+<svg
+  class:list={['gu-ic', { fill }, className]}
+  viewBox="0 0 24 24"
+  fill={fill ? 'currentColor' : 'none'}
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  style={style}
+  aria-hidden="true"
+  set:html={inner}
+  {...rest}
+/>

@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  query: string;
+  label: string;
+}
+
+const { query, label } = Astro.props;
+const href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+---
+<a class="gu-link2" href={href} target="_blank" rel="noopener" data-stop>
+  <Icon name="pin" size={15} /> {label}
+</a>

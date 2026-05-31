@@ -1,17 +1,87 @@
 ---
+import '../styles/tokens.css';
+import '../styles/app.css';
+import Icon from '../components/Icon.astro';
+import DayCard from '../components/DayCard.astro';
+import { TRIP, dayDate, tripRange } from '../data/trip';
 
+// Build-time baseline for "today" (the client re-resolves this at runtime).
+const now = new Date();
+now.setHours(0, 0, 0, 0);
+const start = dayDate(1);
+const end = dayDate(TRIP.totalDays);
+let focusDay = 1;
+if (now > end) focusDay = TRIP.totalDays;
+else if (now >= start) {
+  const match = TRIP.days.find((d) => dayDate(d.n).getTime() === now.getTime());
+  if (match) focusDay = match.n;
+}
+const isExactToday = (n: number) => dayDate(n).getTime() === now.getTime();
 ---
 
+<!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Italy Itinerary · Day-by-Day</title>
+    <meta
+      name="description"
+      content="Your 14-day Italy trip, day by day — schedule, meals, maps, weather and optional experiences."
+    />
+    <meta name="theme-color" content="#06274F" />
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Italy" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Roboto+Serif:opsz,wght@8..144,400;8..144,600;8..144,700;8..144,800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://use.typekit.net/zaj3ayb.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="appbar">
+        <div class="logo-panel">
+          <Icon name="plane" size={20} color="#fff" />
+          <span class="wm">Italy</span>
+        </div>
+        <span class="trip-range">
+          <Icon name="calendar-days" size={15} color="var(--gu-color-wheat)" />
+          {tripRange}
+        </span>
+      </header>
+
+      <main class="timeline">
+        {
+          TRIP.days.map((day) => (
+            <DayCard day={day} focus={day.n === focusDay} isToday={isExactToday(day.n)} />
+          ))
+        }
+        <div class="endcard">
+          <div class="t">Arrivederci</div>
+          <p>End of your 14-day journey through Italy.</p>
+        </div>
+      </main>
+    </div>
+
+    <div class="tally" id="tally" role="status" aria-live="polite">
+      <span class="tally__n">
+        <Icon name="star" size={17} fill={true} />
+        <span id="tally-count">0 experiences chosen</span>
+      </span>
+      <span class="tally__sum" id="tally-sum">€0.00</span>
+    </div>
+
+    <script>
+      import '../scripts/app.ts';
+    </script>
+  </body>
 </html>

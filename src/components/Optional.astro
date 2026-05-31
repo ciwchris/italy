@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+import type { Optional } from '../data/trip';
+
+interface Props {
+  opt: Optional;
+  id: string;
+}
+
+const { opt, id } = Astro.props;
+---
+<div class="optcard" data-opt-id={id} data-price={opt.priceNum}>
+  <details class="optcard__details">
+    <summary class="optcard__head">
+      <span class="optcard__main">
+        <span class="opt-title">{opt.title}</span>
+        <span class="opt-meta">
+          <span class="opt-price">{opt.price}</span>
+          <span class="opt-toggle">
+            <span class="opt-toggle-label" data-open="Hide details" data-closed="Tap for details"
+            ></span>
+            <Icon name="chevron-down" size={14} class="opt-chev" />
+          </span>
+        </span>
+      </span>
+      <button
+        type="button"
+        class="star-btn"
+        data-star
+        aria-pressed="false"
+        aria-label={`Mark "${opt.title}" as going`}
+      >
+        <Icon name="star" size={24} />
+      </button>
+    </summary>
+    <div class="opt-detail">
+      <p>{opt.desc}</p>
+      <div class="opt-detail__foot">
+        <span class="opt-price opt-price--lg">Adult · {opt.price}</span>
+        <button type="button" class="btn btn-primary" data-add>
+          <Icon name="star" size={15} />
+          <span class="btn-label" data-on="Going" data-off="Add to plan">Add to plan</span>
+        </button>
+      </div>
+    </div>
+  </details>
+</div>

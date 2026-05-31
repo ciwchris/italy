@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import MapLink from './MapLink.astro';
+import type { TripEvent } from '../data/trip';
+
+interface Props {
+  event: TripEvent;
+}
+
+const { event } = Astro.props;
+const place = event.place;
+---
+<details class="ev">
+  <summary class="ev__btn">
+    <Icon name={event.icon} size={19} color="var(--gu-color-river-blue)" class="ev__icon" />
+    <span class="ev__main">
+      <span class="ev__head">
+        <span class="ev__title">{event.title}</span>
+        {event.time && <span class="ev__time">{event.time}</span>}
+      </span>
+      {event.note && <span class="ev__note">{event.note}</span>}
+    </span>
+    <Icon name="chevron-down" size={18} color="var(--gu-color-basalt-tint-50)" class="ev__chev" />
+  </summary>
+  <div class="ev__detail">
+    <p>{event.detail}</p>
+    {place && <MapLink query={place} label={`Find ${place.split(',')[0]} on map`} />}
+  </div>
+</details>
