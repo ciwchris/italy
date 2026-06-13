@@ -43,6 +43,9 @@ export interface Day {
   events: TripEvent[];
   meals: string[];
   optionals: Optional[];
+  /** Optional photo key override (public/photos/<key>.jpg). Falls back to the
+   *  day's representative place when omitted. */
+  photoKey?: string;
 }
 
 export interface Trip {
@@ -97,6 +100,7 @@ export const TRIP: Trip = {
     {
       n: 2,
       places: ['Rome'],
+      photoKey: 'colosseum',
       weather: { icon: 'sun', t: '24°' },
       blurb:
         'Art, antiquity, piazzas and palaces — a guided walk with a Local Expert has it all.',
@@ -267,6 +271,7 @@ export const TRIP: Trip = {
     {
       n: 7,
       places: ['Alberobello'],
+      photoKey: 'polignano',
       weather: { icon: 'sun', t: '30°' },
       blurb: 'A day at leisure — unwind, or discover cliffside Polignano a Mare.',
       events: [
@@ -323,6 +328,7 @@ export const TRIP: Trip = {
     {
       n: 9,
       places: ['Sicily', 'Taormina'],
+      photoKey: 'taormina-theatre',
       weather: { icon: 'sun', t: '29°' },
       blurb: 'Cross the Strait of Messina to Sicily and the beautiful Taormina Riviera.',
       events: [
@@ -354,6 +360,7 @@ export const TRIP: Trip = {
     {
       n: 10,
       places: ['Taormina'],
+      photoKey: 'isola-bella',
       weather: { icon: 'sun', t: '30°' },
       blurb: 'At leisure on the Riviera — relax on the beach, or drive up to Mount Etna.',
       events: [
@@ -518,6 +525,7 @@ export const TRIP: Trip = {
     {
       n: 15,
       places: ['Amsterdam'],
+      photoKey: 'windmills',
       weather: { icon: 'cloud', t: '22°' },
       blurb:
         'A full day in Amsterdam — countryside by bike, the moving story of Anne Frank, and the canals by night.',
@@ -600,7 +608,7 @@ export function photoPlace(d: Day): string {
 }
 
 export function photoFor(d: Day): string {
-  const key = PHOTO_KEYS[photoPlace(d)] ?? 'rome';
+  const key = d.photoKey ?? PHOTO_KEYS[photoPlace(d)] ?? 'rome';
   return `/photos/${key}.jpg`;
 }
 
