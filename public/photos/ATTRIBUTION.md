@@ -18,3 +18,5 @@ publicly.
 | sicily.jpg       | Mount Etna / Catania   | "Mt Etna and Catania1.jpg"                                |
 | agrigento.jpg    | Valley of the Temples  | "Agrigento dalla Valle dei Templi.jpg"                    |
 | palermo.jpg      | Palermo                | "Sicilia Palermo5 tango7174.jpg"                          |
+| amsterdam.jpg    | Amsterdam canals       | "KeizersgrachtReguliersgrachtAmsterdam.jpg"               |
+| portland.jpg     | Portland, Oregon       | "Portland Oregon Aerial, June 2025.jpg"                   |

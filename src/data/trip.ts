@@ -9,7 +9,8 @@ export type IconName =
   | 'walk'
   | 'pin'
   | 'boat'
-  | 'bed';
+  | 'bed'
+  | 'plane';
 
 export interface TripEvent {
   title: string;
@@ -53,7 +54,7 @@ export interface Trip {
 
 export const TRIP: Trip = {
   name: 'ITALY',
-  totalDays: 14,
+  totalDays: 16,
   tripStart: '2026-07-11',
   days: [
     {
@@ -479,9 +480,10 @@ export const TRIP: Trip = {
     },
     {
       n: 14,
-      places: ['Palermo'],
-      weather: { icon: 'sun', t: '29°' },
-      blurb: 'Your journey draws to an end. Arrivederci, and buon viaggio home.',
+      places: ['Palermo', 'Amsterdam'],
+      weather: { icon: 'cloud', t: '21°' },
+      blurb:
+        'Your Italian journey draws to a close — fly from Palermo to Amsterdam for the next leg of your trip.',
       events: [
         {
           time: '06:00',
@@ -492,8 +494,82 @@ export const TRIP: Trip = {
           detail:
             'Departure transfers arrive at Palermo Falcone–Borsellino Airport at 06:00 and 08:00. Your Italian journey draws to a close.',
         },
+        {
+          time: '10:30',
+          title: 'Flight to Amsterdam',
+          note: 'Departs 10:30, arrives 13:25',
+          icon: 'plane',
+          place: 'Palermo (PMO) → Amsterdam (AMS)',
+          detail:
+            'Your flight departs Palermo at 10:30 and arrives in Amsterdam at 13:25. Arrivederci, Italia — and welcome to the Netherlands.',
+        },
+        {
+          time: '13:25',
+          title: 'Check in: citizenM Schiphol Airport',
+          icon: 'bed',
+          place: 'citizenM Schiphol Airport, Amsterdam',
+          detail:
+            'On arrival, settle in to the citizenM Schiphol Airport hotel — your base for exploring Amsterdam.',
+        },
       ],
       meals: ['Breakfast'],
+      optionals: [],
+    },
+    {
+      n: 15,
+      places: ['Amsterdam'],
+      weather: { icon: 'cloud', t: '22°' },
+      blurb:
+        'A full day in Amsterdam — countryside by bike, the moving story of Anne Frank, and the canals by night.',
+      events: [
+        {
+          time: '09:30',
+          title: 'Cheese, Windmill & Countryside Bike Tour',
+          note: '09:30 – 12:30',
+          icon: 'walk',
+          place: 'Nieuwezijds Voorburgwal 101, 1012 RG Amsterdam',
+          detail:
+            'A morning cycling out of the city into the Dutch countryside, with stops at a working windmill and a traditional cheese farm. Departs from Nieuwezijds Voorburgwal 101, 1012 RG Amsterdam.',
+        },
+        {
+          time: '19:30',
+          title: 'Anne Frank House',
+          note: '19:30 – 19:45 entry',
+          icon: 'pin',
+          place: 'Westermarkt 20, 1016 GV Amsterdam',
+          detail:
+            'Visit the Anne Frank House on the Prinsengracht, where Anne and her family hid during the Second World War. Your timed entry is at 19:30 — Westermarkt 20, 1016 GV Amsterdam.',
+        },
+        {
+          time: '21:15',
+          title: 'Evening Canal Cruise',
+          note: '21:15 – 22:15, from Anne Frank House',
+          icon: 'boat',
+          place: 'Prinsengracht 267, opposite the Anne Frank House',
+          detail:
+            "An evening cruise through Amsterdam's illuminated canals. The tour starts from the dock opposite the Anne Frank House (Prinsengracht 267) — please arrive 10 minutes before departure and look for the stewards in bright orange. Can't find the boat? Call 020-2252837.",
+        },
+      ],
+      meals: [],
+      optionals: [],
+    },
+    {
+      n: 16,
+      places: ['Amsterdam', 'Portland'],
+      weather: { icon: 'sun', t: '26°' },
+      blurb: 'Your trip comes full circle — fly home from Amsterdam to Portland.',
+      events: [
+        {
+          time: '10:25',
+          title: 'Flight home to Portland',
+          note: 'Departs 10:25, arrives 11:10',
+          icon: 'plane',
+          place: 'Amsterdam (AMS) → Portland (PDX)',
+          detail:
+            'Your flight home departs Amsterdam at 10:25 and arrives in Portland at 11:10 local time. Welcome home — until your next adventure.',
+        },
+      ],
+      meals: [],
       optionals: [],
     },
   ],
@@ -512,6 +588,8 @@ const PHOTO_KEYS: Record<string, string> = {
   Sicily: 'sicily',
   Agrigento: 'agrigento',
   Palermo: 'palermo',
+  Amsterdam: 'amsterdam',
+  Portland: 'portland',
 };
 
 /** Pick the place whose photo represents a day (matches the prototype rule). */
@@ -538,6 +616,8 @@ export const CITY_COORDS: Record<string, { lat: number; lon: number }> = {
   Sicily: { lat: 37.5079, lon: 15.083 },
   Agrigento: { lat: 37.3111, lon: 13.5765 },
   Palermo: { lat: 38.1157, lon: 13.3615 },
+  Amsterdam: { lat: 52.3676, lon: 4.9041 },
+  Portland: { lat: 45.5152, lon: -122.6784 },
 };
 
 // --- Accent rhythm (cycles wheat / sunflower / salmon across days) ---------

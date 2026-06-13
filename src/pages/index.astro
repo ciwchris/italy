@@ -27,7 +27,7 @@ const isExactToday = (n: number) => dayDate(n).getTime() === now.getTime();
     <title>Italy Itinerary · Day-by-Day</title>
     <meta
       name="description"
-      content="Your 14-day Italy trip, day by day — schedule, meals, maps, weather and optional experiences."
+      content={`Your ${TRIP.totalDays}-day trip through Italy, Amsterdam and home, day by day — schedule, meals, maps, weather and optional experiences.`}
     />
     <meta name="theme-color" content="#06274F" />
 
@@ -67,7 +67,7 @@ const isExactToday = (n: number) => dayDate(n).getTime() === now.getTime();
         }
         <div class="endcard">
           <div class="t">Arrivederci</div>
-          <p>End of your 14-day journey through Italy.</p>
+          <p>End of your {TRIP.totalDays}-day journey through Italy and beyond.</p>
         </div>
       </main>
     </div>

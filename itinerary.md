@@ -150,8 +150,32 @@ Meals: Breakfast, Dinner
 
 ## Day 14
 
-Location: Palermo
+Location: Palermo And Amsterdam
 
-Your journey draws to an end. Departure transfers arrive at Palermo Falcone–Borsellino Airport. Departure Transfer: Arrive at the airport at 06:00, 08:00
+Your journey draws to an end. Departure transfers arrive at Palermo Falcone–Borsellino Airport. Departure Transfer: Arrive at the airport at 06:00, 08:00. 
+
+Flights: Departs 10:30 am, Arrives 1:25 pm
+Hotel: citizenM Schiphol Airport
 
 Meals: Breakfast
+
+## Day 15
+
+Location: Amsterdam
+
+
+9:30 am - 12:30 pm: Amsterdam Cheese, Windmill & Countryside Bike Tour
+Nieuwezijds Voorburgwal 101, 1012 RG Amsterdam, Netherlands
+
+7:30 pm - 7:45 pm: Anne Frank House
+Westermarkt 20, 1016 GV Amsterdam, Netherlands
+
+9:15 pm - 10:15 pm: Evening Cruise - starts from Anne Frank House
+Please arrive at the dock 10 minutes before departure. The canal tour starts from the dock opposite the Anne Frank House (at Prinsengracht 267). Look for our stewards in bright orange clothing. Can't find the boat? Then call: 020-2252837.
+
+
+## Day 15
+
+Location: Amsterdam and Portland
+
+Flights: Departs 10:25 am, Arrives: 11:10 am
